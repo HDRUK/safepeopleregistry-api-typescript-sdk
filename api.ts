@@ -23,6 +23,19 @@ import type { RequestArgs } from './base';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, BaseAPI, RequiredError, operationServerMap } from './base';
 
+export interface A1a2829c6796371c6818a152d9344c0f200Response {
+    'message'?: string;
+    'data'?: A1a2829c6796371c6818a152d9344c0f200ResponseData;
+}
+export interface A1a2829c6796371c6818a152d9344c0f200ResponseData {
+    'token'?: string;
+    'expires_at'?: string;
+    'dataset_ids'?: Array<string>;
+    /**
+     * Application uuids, newest first
+     */
+    'in_progress'?: Array<string>;
+}
 /**
  * Accreditation model
  */
@@ -176,6 +189,13 @@ export const AffiliationEndDateSourceEnum = {
 
 export type AffiliationEndDateSourceEnum = typeof AffiliationEndDateSourceEnum[keyof typeof AffiliationEndDateSourceEnum];
 
+export interface B71e5dd2f76643e2f85afcba8d14afe0201Response {
+    'message'?: string;
+    'data'?: B71e5dd2f76643e2f85afcba8d14afe0201ResponseData;
+}
+export interface B71e5dd2f76643e2f85afcba8d14afe0201ResponseData {
+    'application_uuid'?: string;
+}
 /**
  * Charity model
  */
@@ -244,6 +264,43 @@ export interface Custodian {
     'gateway_app_id'?: string;
     'gateway_client_id'?: string;
     'client_id'?: string;
+}
+/**
+ * A Custodian\'s User declaration settings and its current version
+ */
+export interface CustodianDeclaration {
+    'id'?: number;
+    'custodian_id'?: number;
+    /**
+     * null = indefinite
+     */
+    'validity_months'?: number | null;
+    'requires_manual_check'?: boolean;
+    'current_version'?: CustodianDeclarationVersion;
+    'updated_at'?: string;
+}
+export interface CustodianDeclarationVersion {
+    /**
+     * An immutable version of a Custodian\'s User declaration.
+     */
+    'id'?: number;
+    'version'?: number;
+    'type'?: CustodianDeclarationVersionTypeEnum;
+    'body'?: string | null;
+    'file'?: CustodianDeclarationVersionFile | null;
+    'created_at'?: string;
+}
+
+export const CustodianDeclarationVersionTypeEnum = {
+    Embedded: 'embedded',
+    Pdf: 'pdf',
+} as const;
+
+export type CustodianDeclarationVersionTypeEnum = typeof CustodianDeclarationVersionTypeEnum[keyof typeof CustodianDeclarationVersionTypeEnum];
+
+export interface CustodianDeclarationVersionFile {
+    'id'?: number;
+    'name'?: string;
 }
 /**
  * Custodian approval status for a project organisation
@@ -845,6 +902,37 @@ export interface InfringementHasResolution {
      * ID of the resolution
      */
     'resolution_id'?: number;
+}
+export interface Model2680f14c838b5bd3d22b7dda5ad01d57200Response {
+    'message'?: string;
+    'data'?: Model2680f14c838b5bd3d22b7dda5ad01d57200ResponseData;
+}
+export interface Model2680f14c838b5bd3d22b7dda5ad01d57200ResponseData {
+    'token'?: string;
+    'expires_at'?: string;
+}
+export interface Model28557622d0c510a23def7cae211851d2200Response {
+    'message'?: string;
+    'data'?: Model28557622d0c510a23def7cae211851d2200ResponseData;
+}
+export interface Model28557622d0c510a23def7cae211851d2200ResponseData {
+    'url'?: string;
+}
+export interface Model4d6e8226561fe7294f259a77026c7787200Response {
+    'message'?: string;
+    'data'?: Model4d6e8226561fe7294f259a77026c7787200ResponseData;
+}
+export interface Model4d6e8226561fe7294f259a77026c7787200ResponseData {
+    'token'?: string;
+    'expires_at'?: string;
+    /**
+     * The custodian\'s id, its team id in the DAM
+     */
+    'team_id'?: string;
+    /**
+     * Whether the user can open the DAM settings
+     */
+    'settings'?: boolean;
 }
 /**
  * Model representing files
@@ -1916,6 +2004,35 @@ export interface User {
     't_and_c_agreed'?: boolean;
     't_and_c_agreement_date'?: string;
 }
+export interface UserDeclarationSignature {
+    /**
+     * A User\'s signature of one version of a Custodian\'s declaration.  Everything except the reminder timestamps is covered by the seal, and the model refuses to change sealed fields once written.
+     */
+    'id'?: number;
+    'custodian_id'?: number;
+    'registry_id'?: number;
+    'method'?: UserDeclarationSignatureMethodEnum;
+    'signed_name'?: string | null;
+    'signed_at'?: string;
+    'expires_at'?: string | null;
+    'status'?: UserDeclarationSignatureStatusEnum;
+    'version'?: CustodianDeclarationVersion;
+    'file'?: CustodianDeclarationVersionFile | null;
+}
+
+export const UserDeclarationSignatureMethodEnum = {
+    Typed: 'typed',
+    Upload: 'upload',
+} as const;
+
+export type UserDeclarationSignatureMethodEnum = typeof UserDeclarationSignatureMethodEnum[keyof typeof UserDeclarationSignatureMethodEnum];
+export const UserDeclarationSignatureStatusEnum = {
+    Signed: 'signed',
+    Expired: 'expired',
+} as const;
+
+export type UserDeclarationSignatureStatusEnum = typeof UserDeclarationSignatureStatusEnum[keyof typeof UserDeclarationSignatureStatusEnum];
+
 /**
  * Pivot model representing the relationship between users, custodians, and permissions
  */
@@ -2191,6 +2308,358 @@ export class CustodianUserApi extends BaseAPI {
      */
     public custodianUserBulkStore(custodianUserBulkStoreRequest: CustodianUserBulkStoreRequest, options?: RawAxiosRequestConfig) {
         return CustodianUserApiFp(this.configuration).custodianUserBulkStore(custodianUserBulkStoreRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * DataAccessRequestApi - axios parameter creator
+ */
+export const DataAccessRequestApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @summary A fresh Data Access Module session token for the signed-in user
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        _2680f14c838b5bd3d22b7dda5ad01d57: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/v1/data_access_module/session`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Signs the user in to the DAM web app at their custodian\'s application form templates. CUSTODIAN_ADMIN only.
+         * @summary A one-time link to the Data Access Module\'s settings for a custodian admin
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        _28557622d0c510a23def7cae211851d2: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/v1/data_access_module/custodian_settings`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * For the embedded custodian screens. The DAM permissions follow the user\'s SPR permissions: every custodian user reviews; CUSTODIAN_APPROVER also decides and assigns reviewers; CUSTODIAN_ADMIN also sets up the custodian\'s form and notifications (settings: true).
+         * @summary A Data Access Module session token for a custodian user
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        _4d6e8226561fe7294f259a77026c7787: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/v1/data_access_module/custodian_session`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Only researchers on the project. Returns a short-lived DAM session token, the project\'s dataset ids (to list its applications in the DAM) and the applications still in progress. Nothing is created.
+         * @summary Open the researcher\'s data access requests for a project
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        a1a2829c6796371c6818a152d9344c0f: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('a1a2829c6796371c6818a152d9344c0f', 'id', id)
+            const localVarPath = `/api/v1/projects/{id}/data_access_request`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Only researchers on the project, and only when none of theirs for it is in progress (a draft, or being reviewed).
+         * @summary Start a new data access request for a project
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        b71e5dd2f76643e2f85afcba8d14afe0: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('b71e5dd2f76643e2f85afcba8d14afe0', 'id', id)
+            const localVarPath = `/api/v1/projects/{id}/data_access_request/applications`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * DataAccessRequestApi - functional programming interface
+ */
+export const DataAccessRequestApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = DataAccessRequestApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @summary A fresh Data Access Module session token for the signed-in user
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async _2680f14c838b5bd3d22b7dda5ad01d57(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Model2680f14c838b5bd3d22b7dda5ad01d57200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator._2680f14c838b5bd3d22b7dda5ad01d57(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataAccessRequestApi._2680f14c838b5bd3d22b7dda5ad01d57']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Signs the user in to the DAM web app at their custodian\'s application form templates. CUSTODIAN_ADMIN only.
+         * @summary A one-time link to the Data Access Module\'s settings for a custodian admin
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async _28557622d0c510a23def7cae211851d2(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Model28557622d0c510a23def7cae211851d2200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator._28557622d0c510a23def7cae211851d2(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataAccessRequestApi._28557622d0c510a23def7cae211851d2']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * For the embedded custodian screens. The DAM permissions follow the user\'s SPR permissions: every custodian user reviews; CUSTODIAN_APPROVER also decides and assigns reviewers; CUSTODIAN_ADMIN also sets up the custodian\'s form and notifications (settings: true).
+         * @summary A Data Access Module session token for a custodian user
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async _4d6e8226561fe7294f259a77026c7787(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Model4d6e8226561fe7294f259a77026c7787200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator._4d6e8226561fe7294f259a77026c7787(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataAccessRequestApi._4d6e8226561fe7294f259a77026c7787']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Only researchers on the project. Returns a short-lived DAM session token, the project\'s dataset ids (to list its applications in the DAM) and the applications still in progress. Nothing is created.
+         * @summary Open the researcher\'s data access requests for a project
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async a1a2829c6796371c6818a152d9344c0f(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<A1a2829c6796371c6818a152d9344c0f200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.a1a2829c6796371c6818a152d9344c0f(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataAccessRequestApi.a1a2829c6796371c6818a152d9344c0f']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Only researchers on the project, and only when none of theirs for it is in progress (a draft, or being reviewed).
+         * @summary Start a new data access request for a project
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async b71e5dd2f76643e2f85afcba8d14afe0(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<B71e5dd2f76643e2f85afcba8d14afe0201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.b71e5dd2f76643e2f85afcba8d14afe0(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataAccessRequestApi.b71e5dd2f76643e2f85afcba8d14afe0']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * DataAccessRequestApi - factory interface
+ */
+export const DataAccessRequestApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = DataAccessRequestApiFp(configuration)
+    return {
+        /**
+         * 
+         * @summary A fresh Data Access Module session token for the signed-in user
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        _2680f14c838b5bd3d22b7dda5ad01d57(options?: RawAxiosRequestConfig): AxiosPromise<Model2680f14c838b5bd3d22b7dda5ad01d57200Response> {
+            return localVarFp._2680f14c838b5bd3d22b7dda5ad01d57(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Signs the user in to the DAM web app at their custodian\'s application form templates. CUSTODIAN_ADMIN only.
+         * @summary A one-time link to the Data Access Module\'s settings for a custodian admin
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        _28557622d0c510a23def7cae211851d2(options?: RawAxiosRequestConfig): AxiosPromise<Model28557622d0c510a23def7cae211851d2200Response> {
+            return localVarFp._28557622d0c510a23def7cae211851d2(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * For the embedded custodian screens. The DAM permissions follow the user\'s SPR permissions: every custodian user reviews; CUSTODIAN_APPROVER also decides and assigns reviewers; CUSTODIAN_ADMIN also sets up the custodian\'s form and notifications (settings: true).
+         * @summary A Data Access Module session token for a custodian user
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        _4d6e8226561fe7294f259a77026c7787(options?: RawAxiosRequestConfig): AxiosPromise<Model4d6e8226561fe7294f259a77026c7787200Response> {
+            return localVarFp._4d6e8226561fe7294f259a77026c7787(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Only researchers on the project. Returns a short-lived DAM session token, the project\'s dataset ids (to list its applications in the DAM) and the applications still in progress. Nothing is created.
+         * @summary Open the researcher\'s data access requests for a project
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        a1a2829c6796371c6818a152d9344c0f(id: number, options?: RawAxiosRequestConfig): AxiosPromise<A1a2829c6796371c6818a152d9344c0f200Response> {
+            return localVarFp.a1a2829c6796371c6818a152d9344c0f(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Only researchers on the project, and only when none of theirs for it is in progress (a draft, or being reviewed).
+         * @summary Start a new data access request for a project
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        b71e5dd2f76643e2f85afcba8d14afe0(id: number, options?: RawAxiosRequestConfig): AxiosPromise<B71e5dd2f76643e2f85afcba8d14afe0201Response> {
+            return localVarFp.b71e5dd2f76643e2f85afcba8d14afe0(id, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * DataAccessRequestApi - object-oriented interface
+ */
+export class DataAccessRequestApi extends BaseAPI {
+    /**
+     * 
+     * @summary A fresh Data Access Module session token for the signed-in user
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public _2680f14c838b5bd3d22b7dda5ad01d57(options?: RawAxiosRequestConfig) {
+        return DataAccessRequestApiFp(this.configuration)._2680f14c838b5bd3d22b7dda5ad01d57(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Signs the user in to the DAM web app at their custodian\'s application form templates. CUSTODIAN_ADMIN only.
+     * @summary A one-time link to the Data Access Module\'s settings for a custodian admin
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public _28557622d0c510a23def7cae211851d2(options?: RawAxiosRequestConfig) {
+        return DataAccessRequestApiFp(this.configuration)._28557622d0c510a23def7cae211851d2(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * For the embedded custodian screens. The DAM permissions follow the user\'s SPR permissions: every custodian user reviews; CUSTODIAN_APPROVER also decides and assigns reviewers; CUSTODIAN_ADMIN also sets up the custodian\'s form and notifications (settings: true).
+     * @summary A Data Access Module session token for a custodian user
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public _4d6e8226561fe7294f259a77026c7787(options?: RawAxiosRequestConfig) {
+        return DataAccessRequestApiFp(this.configuration)._4d6e8226561fe7294f259a77026c7787(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Only researchers on the project. Returns a short-lived DAM session token, the project\'s dataset ids (to list its applications in the DAM) and the applications still in progress. Nothing is created.
+     * @summary Open the researcher\'s data access requests for a project
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public a1a2829c6796371c6818a152d9344c0f(id: number, options?: RawAxiosRequestConfig) {
+        return DataAccessRequestApiFp(this.configuration).a1a2829c6796371c6818a152d9344c0f(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Only researchers on the project, and only when none of theirs for it is in progress (a draft, or being reviewed).
+     * @summary Start a new data access request for a project
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public b71e5dd2f76643e2f85afcba8d14afe0(id: number, options?: RawAxiosRequestConfig) {
+        return DataAccessRequestApiFp(this.configuration).b71e5dd2f76643e2f85afcba8d14afe0(id, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

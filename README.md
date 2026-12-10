@@ -1,4 +1,4 @@
-## @hdruk/safepeopleregistry-api-sdk@1.39.0
+## @hdruk/safepeopleregistry-api-sdk@1.41.0
 
 This generator creates TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios). The generated Node module can be used in the following environments:
 
@@ -36,7 +36,7 @@ navigate to the folder of your consuming project and run one of the following co
 _published:_
 
 ```
-npm install @hdruk/safepeopleregistry-api-sdk@1.39.0 --save
+npm install @hdruk/safepeopleregistry-api-sdk@1.41.0 --save
 ```
 
 _unPublished (not recommended):_
@@ -52,6 +52,11 @@ All URIs are relative to *http://localhost*
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *CustodianUserApi* | [**custodianUserBulkStore**](docs/CustodianUserApi.md#custodianuserbulkstore) | **POST** /api/v1/custodian_users/bulk | Create multiple CustodianUser entries
+*DataAccessRequestApi* | [**_2680f14c838b5bd3d22b7dda5ad01d57**](docs/DataAccessRequestApi.md#_2680f14c838b5bd3d22b7dda5ad01d57) | **POST** /api/v1/data_access_module/session | A fresh Data Access Module session token for the signed-in user
+*DataAccessRequestApi* | [**_28557622d0c510a23def7cae211851d2**](docs/DataAccessRequestApi.md#_28557622d0c510a23def7cae211851d2) | **POST** /api/v1/data_access_module/custodian_settings | A one-time link to the Data Access Module\&#39;s settings for a custodian admin
+*DataAccessRequestApi* | [**_4d6e8226561fe7294f259a77026c7787**](docs/DataAccessRequestApi.md#_4d6e8226561fe7294f259a77026c7787) | **POST** /api/v1/data_access_module/custodian_session | A Data Access Module session token for a custodian user
+*DataAccessRequestApi* | [**a1a2829c6796371c6818a152d9344c0f**](docs/DataAccessRequestApi.md#a1a2829c6796371c6818a152d9344c0f) | **POST** /api/v1/projects/{id}/data_access_request | Open the researcher\&#39;s data access requests for a project
+*DataAccessRequestApi* | [**b71e5dd2f76643e2f85afcba8d14afe0**](docs/DataAccessRequestApi.md#b71e5dd2f76643e2f85afcba8d14afe0) | **POST** /api/v1/projects/{id}/data_access_request/applications | Start a new data access request for a project
 *FeatureApi* | [**featureIndex**](docs/FeatureApi.md#featureindex) | **GET** /api/v1/features | Feature@index
 *OrganisationsApi* | [**organisationsAppointSro**](docs/OrganisationsApi.md#organisationsappointsro) | **PUT** /api/v1/organisations/{id}/sro | organisations@appointSro
 *OrganisationsApi* | [**organisationsInviteSro**](docs/OrganisationsApi.md#organisationsinvitesro) | **POST** /api/v1/organisations/{id}/sro/invite | organisations@inviteSro
@@ -64,11 +69,18 @@ Class | Method | HTTP request | Description
 
 ### Documentation For Models
 
+ - [A1a2829c6796371c6818a152d9344c0f200Response](docs/A1a2829c6796371c6818a152d9344c0f200Response.md)
+ - [A1a2829c6796371c6818a152d9344c0f200ResponseData](docs/A1a2829c6796371c6818a152d9344c0f200ResponseData.md)
  - [Accreditation](docs/Accreditation.md)
  - [ActionLog](docs/ActionLog.md)
  - [Affiliation](docs/Affiliation.md)
+ - [B71e5dd2f76643e2f85afcba8d14afe0201Response](docs/B71e5dd2f76643e2f85afcba8d14afe0201Response.md)
+ - [B71e5dd2f76643e2f85afcba8d14afe0201ResponseData](docs/B71e5dd2f76643e2f85afcba8d14afe0201ResponseData.md)
  - [Charity](docs/Charity.md)
  - [Custodian](docs/Custodian.md)
+ - [CustodianDeclaration](docs/CustodianDeclaration.md)
+ - [CustodianDeclarationVersion](docs/CustodianDeclarationVersion.md)
+ - [CustodianDeclarationVersionFile](docs/CustodianDeclarationVersionFile.md)
  - [CustodianHasProjectOrganisation](docs/CustodianHasProjectOrganisation.md)
  - [CustodianHasProjectUser](docs/CustodianHasProjectUser.md)
  - [CustodianModelConfig](docs/CustodianModelConfig.md)
@@ -94,6 +106,12 @@ Class | Method | HTTP request | Description
  - [Identity](docs/Identity.md)
  - [Infringement](docs/Infringement.md)
  - [InfringementHasResolution](docs/InfringementHasResolution.md)
+ - [Model2680f14c838b5bd3d22b7dda5ad01d57200Response](docs/Model2680f14c838b5bd3d22b7dda5ad01d57200Response.md)
+ - [Model2680f14c838b5bd3d22b7dda5ad01d57200ResponseData](docs/Model2680f14c838b5bd3d22b7dda5ad01d57200ResponseData.md)
+ - [Model28557622d0c510a23def7cae211851d2200Response](docs/Model28557622d0c510a23def7cae211851d2200Response.md)
+ - [Model28557622d0c510a23def7cae211851d2200ResponseData](docs/Model28557622d0c510a23def7cae211851d2200ResponseData.md)
+ - [Model4d6e8226561fe7294f259a77026c7787200Response](docs/Model4d6e8226561fe7294f259a77026c7787200Response.md)
+ - [Model4d6e8226561fe7294f259a77026c7787200ResponseData](docs/Model4d6e8226561fe7294f259a77026c7787200ResponseData.md)
  - [ModelFile](docs/ModelFile.md)
  - [ModelState](docs/ModelState.md)
  - [ONSFile](docs/ONSFile.md)
@@ -149,6 +167,7 @@ Class | Method | HTTP request | Description
  - [TrainingHasFile](docs/TrainingHasFile.md)
  - [UksaLiveFeed](docs/UksaLiveFeed.md)
  - [User](docs/User.md)
+ - [UserDeclarationSignature](docs/UserDeclarationSignature.md)
  - [UserHasCustodianPermission](docs/UserHasCustodianPermission.md)
  - [UserHasDepartments](docs/UserHasDepartments.md)
  - [ValidationCheck](docs/ValidationCheck.md)
